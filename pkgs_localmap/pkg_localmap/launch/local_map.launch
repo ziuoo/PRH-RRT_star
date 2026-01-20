@@ -1,0 +1,47 @@
+<launch>
+	<arg name="delay" default="0"/>
+	<arg name="use_sim_time" value="false" />
+
+	<arg name="input_topic" default="/velodyne_points" />
+	<arg name="output_topic" default="roi_pointcloud" />
+
+	<node pkg="pkg_localmap" name="roi_pcl_node" type="roi_pcl.py" launch-prefix="bash -c 'sleep $(arg delay); $@' sh">
+		<param name="input_topic" value="$(arg input_topic)" />
+		<param name="output_topic" value="$(arg output_topic)" />
+		<param name="x_min" type="double" value="0.1"/>
+		<param name="x_max" type="double" value="10"/>
+		<param name="y_min" type="double" value="-5"/> 
+		<param name="y_max" type="double" value="5"/>
+		<param name="z_min" type="double" value="-0.5"/>
+		<param name="z_max" type="double" value="2.0"/>
+	</node>
+
+	<node pkg="octomap_server" type="octomap_server_node" name="octomap_server">
+		<param name="resolution" value="0.2" />
+		<param name="frame_id" type="string" value="velodyne_base_link"/>
+		<param name="sensor_model/max_range" value="20.0" />
+		<param name="sensor_model/min_range" value="0" />
+
+		<param name="sensor_model/min" value="0.1" />
+		<param name="sensor_model/max" value="20" />
+		<param name="sensor_model/hit" value="0.99" />
+		<param name="sensor_model/miss" value="0.0" />
+		<param name="color/r" value="0.1" />
+		<param name="color/g" value="0.1" />
+		<param name="color/b" value="0.1" />
+		<param name="color/a" value="1.0" />
+		<param name="occupancy_min_z" value="-0.20" />
+		<param name="occupancy_max_z" value="1" />
+		<param name="pointcloud_min_z" value="-1.0" />
+		<param name="pointcloud_max_z" value="2" />
+		<param name="height_map" value="false" />
+		<param name="publish_free_space" value="false" />
+		<param name="ground_filter/plane_distance" value="0.1" />
+		<param name="filter_ground" value="false" />
+		<param name="latch" value="false" />
+		<remap from="cloud_in" to="roi_pointcloud" />
+	</node>
+
+	<node pkg="pkg_localmap" name="octo_reset_node" type="octo_reset.py" output="screen" />
+
+</launch>

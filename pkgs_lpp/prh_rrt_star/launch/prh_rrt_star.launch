@@ -1,0 +1,5 @@
+<launch>
+    <arg name="delay" default="0"/>
+    <node pkg="prh_rrt_star" type="prh_rrt_star.py" name="prh_rrt_star" output="screen" launch-prefix="bash -c 'sleep $(arg delay); $@' sh">
+    </node>
+</launch>

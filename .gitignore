@@ -1,0 +1,19 @@
+# Build files
+build/
+devel/
+install/
+
+# Catkin files
+*.pyc
+__pycache__/
+.catkin_tools/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+*.log

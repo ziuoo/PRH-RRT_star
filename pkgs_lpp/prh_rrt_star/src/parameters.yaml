@@ -1,0 +1,33 @@
+## Gaussian distribution
+sigma: 2.0                # 분산
+gaussian_mean_dist: 3.0    # 최대 가우시안 평균 거리
+
+## RRT*
+radius: 0.5               # 이웃 반경
+
+## APF node
+xi: 1.0                   # 목표점 인력 가중치 1.0
+eta: 1.3                  # 장애물 척력 가중치 1.3
+delta: 0.8                # 랜덤 인력 가중치 0.8
+epsilon: 0.2              # stepsize
+d_obs: 0.6                # 척력 안전거리
+att_thr: 0.3              # 광역 경로 근접 거리 한계치
+wp_range: 6               # 편향 목표점 검사 범위
+
+## Trimming
+# Horizon
+remove_dist_thr: 0.25     # horizon trimming 갱신 거리
+# Collision
+d_collision: 0.4          # 충돌 트리 안전거리
+min_energy: 0.15          # 최소 충돌 에너지
+
+## Cost function
+w_l: 0.5                  # 경로 길이 가중치
+w_a: 0.3                  # 각도 오차 가중치
+w_o: 1.5                  # 충돌 가중치
+veh_dist: 0.3             # 차량 폭
+
+
+obs_checksize: 0.1        # 장애물 검사 stepsize
+init_tree_num: 50         # 초기 트리 노드 개수
+N_p: 10                   # 최소 트리 노드 개수

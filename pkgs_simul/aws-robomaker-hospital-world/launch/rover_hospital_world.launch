@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <!-- 시드 번호 (1-27) -->
+  <arg name="seed_num" default="1" />
+
+  <!-- Gazebo simulation with selected seed world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find aws_robomaker_hospital_world)/worlds/Seed_$(arg seed_num).world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+  <!-- Robot spawn with seed-specific position -->
+  <arg name="config" default="4WD_Rover_with_SLAM_Pack" />
+  
+  <!-- Load the URDF into the ROS Parameter Server -->
+  <param name="robot_description" command="$(find roverrobotics_description)/scripts/env_run
+                    $(find roverrobotics_description)/urdf/configs/$(arg config)
+                    $(find xacro)/xacro '$(find roverrobotics_description)/urdf/4WD_Rover/4WD_rover.urdf.xacro'" />
+  
+  <!-- Seed-specific robot spawn positions and gpp seed values -->
+  <!-- Seed 1 -->
+  <group if="$(eval arg('seed_num') == 1)">
+    <arg name="x_pos" value="-5.0"/>
+    <arg name="y_pos" value="-34.0"/>
+    <arg name="yaw" value="1.57"/>
+    <arg name="gpp_seed" value="1"/>
+  </group>
+  
+  <!-- Seed 2 -->
+  <group if="$(eval arg('seed_num') == 2)">
+    <arg name="x_pos" value="0"/>
+    <arg name="y_pos" value="16"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="2"/>
+  </group>
+  
+  <!-- Seed 3 -->
+  <group if="$(eval arg('seed_num') == 3)">
+    <arg name="x_pos" value="5"/>
+    <arg name="y_pos" value="-24.85"/>
+    <arg name="yaw" value="1.57"/>
+    <arg name="gpp_seed" value="3"/>
+  </group>
+  
+  <!-- Seed 4 -->
+  <group if="$(eval arg('seed_num') == 4)">
+    <arg name="x_pos" value="5"/>
+    <arg name="y_pos" value="-9"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="4"/>
+  </group>
+  
+  <!-- Seed 5 -->
+  <group if="$(eval arg('seed_num') == 5)">
+    <arg name="x_pos" value="-6.64"/>
+    <arg name="y_pos" value="14.6"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="5"/>
+  </group>
+  
+  <!-- Seed 6 -->
+  <group if="$(eval arg('seed_num') == 6)">
+    <arg name="x_pos" value="-8"/>
+    <arg name="y_pos" value="-16.74"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="6"/>
+  </group>
+  
+  <!-- Seed 7 -->
+  <group if="$(eval arg('seed_num') == 7)">
+    <arg name="x_pos" value="0"/>
+    <arg name="y_pos" value="16"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="7"/>
+  </group>
+  
+  <!-- Seed 8 -->
+  <group if="$(eval arg('seed_num') == 8)">
+    <arg name="x_pos" value="10"/>
+    <arg name="y_pos" value="-35"/>
+    <arg name="yaw" value="1.57"/>
+    <arg name="gpp_seed" value="8"/>
+  </group>
+  
+  <!-- Seed 9 -->
+  <group if="$(eval arg('seed_num') == 9)">
+    <arg name="x_pos" value="-18"/>
+    <arg name="y_pos" value="-5"/>
+    <arg name="yaw" value="0"/>
+    <arg name="gpp_seed" value="9"/>
+  </group>
+  
+  <!-- Seed 10 -->
+  <group if="$(eval arg('seed_num') == 10)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="10"/>
+  </group>
+  
+  <!-- Seed 11 -->
+  <group if="$(eval arg('seed_num') == 11)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="1"/>
+  </group>
+  
+  <!-- Seed 12 -->
+  <group if="$(eval arg('seed_num') == 12)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="2"/>
+  </group>
+  
+  <!-- Seed 13 -->
+  <group if="$(eval arg('seed_num') == 13)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="3"/>
+  </group>
+  
+  <!-- Seed 14 -->
+  <group if="$(eval arg('seed_num') == 14)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="4"/>
+  </group>
+  
+  <!-- Seed 15 -->
+  <group if="$(eval arg('seed_num') == 15)">
+    <arg name="x_pos" value="-6.64"/>
+    <arg name="y_pos" value="14.6"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="5"/>
+  </group>
+  
+  <!-- Seed 16 -->
+  <group if="$(eval arg('seed_num') == 16)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="6"/>
+  </group>
+  
+  <!-- Seed 17 -->
+  <group if="$(eval arg('seed_num') == 17)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="7"/>
+  </group>
+  
+  <!-- Seed 18 -->
+  <group if="$(eval arg('seed_num') == 18)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="8"/>
+  </group>
+  
+  <!-- Seed 19 -->
+  <group if="$(eval arg('seed_num') == 19)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="9"/>
+  </group>
+  
+  <!-- Seed 20 -->
+  <group if="$(eval arg('seed_num') == 20)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="10"/>
+  </group>
+  
+  <!-- Seed 21 -->
+  <group if="$(eval arg('seed_num') == 21)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="1"/>
+  </group>
+  
+  <!-- Seed 22 -->
+  <group if="$(eval arg('seed_num') == 22)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="2"/>
+  </group>
+  
+  <!-- Seed 23 -->
+  <group if="$(eval arg('seed_num') == 23)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="3"/>
+  </group>
+  
+  <!-- Seed 24 -->
+  <group if="$(eval arg('seed_num') == 24)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="4"/>
+  </group>
+  
+  <!-- Seed 25 -->
+  <group if="$(eval arg('seed_num') == 25)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="5"/>
+  </group>
+  
+  <!-- Seed 26 -->
+  <group if="$(eval arg('seed_num') == 26)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="6"/>
+  </group>
+  
+  <!-- Seed 27 -->
+  <group if="$(eval arg('seed_num') == 27)">
+    <arg name="x_pos" value="0"/>
+    <arg name="y_pos" value="16"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="7"/>
+  </group>
+
+  <!-- Robot spawn parameters -->
+  <arg name="z_pos" value="0.2"/>
+  <arg name="roll" value="0.0"/>
+  <arg name="pitch" value="0.0"/>
+  
+  <!-- Spawn robot model -->
+  <group if="$(eval arg('seed_num') == 1)">
+    <arg name="x_pos" value="-5.0"/>
+    <arg name="y_pos" value="-34.0"/>
+    <arg name="yaw" value="1.57"/>
+    <arg name="gpp_seed" value="1"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 2)">
+    <arg name="x_pos" value="0"/>
+    <arg name="y_pos" value="16"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="2"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 3)">
+    <arg name="x_pos" value="5"/>
+    <arg name="y_pos" value="-24.85"/>
+    <arg name="yaw" value="1.57"/>
+    <arg name="gpp_seed" value="3"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 4)">
+    <arg name="x_pos" value="5"/>
+    <arg name="y_pos" value="-9"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="4"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 5)">
+    <arg name="x_pos" value="-6.64"/>
+    <arg name="y_pos" value="14.6"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="5"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 6)">
+    <arg name="x_pos" value="-8"/>
+    <arg name="y_pos" value="-16.74"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="6"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 7)">
+    <arg name="x_pos" value="0"/>
+    <arg name="y_pos" value="16"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="7"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 8)">
+    <arg name="x_pos" value="10"/>
+    <arg name="y_pos" value="-35"/>
+    <arg name="yaw" value="1.57"/>
+    <arg name="gpp_seed" value="8"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 9)">
+    <arg name="x_pos" value="-18"/>
+    <arg name="y_pos" value="-5"/>
+    <arg name="yaw" value="0"/>
+    <arg name="gpp_seed" value="9"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 10)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="10"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 11)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="1"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 12)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="2"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 13)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="3"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 14)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="4"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 15)">
+    <arg name="x_pos" value="-6.64"/>
+    <arg name="y_pos" value="14.6"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="5"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 16)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="6"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 17)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="7"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 18)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="8"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 19)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="9"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 20)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="10"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 21)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="1"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 22)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="2"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 23)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="3"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 24)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="4"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 25)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="5"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 26)">
+    <arg name="x_pos" value="-5"/>
+    <arg name="y_pos" value="-33.5"/>
+    <arg name="yaw" value="0.0"/>
+    <arg name="gpp_seed" value="6"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+  
+  <group if="$(eval arg('seed_num') == 27)">
+    <arg name="x_pos" value="0"/>
+    <arg name="y_pos" value="16"/>
+    <arg name="yaw" value="-1.57"/>
+    <arg name="gpp_seed" value="7"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+      <arg name="seed" value="$(arg gpp_seed)"/>
+      <arg name="delay" value="2"/>
+    </include>
+  </group>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  <node pkg="tf" type="static_transform_publisher" name="rover_odom_to_map" args="0 0 0 0 0 0 map odom 10" />
+
+  <!-- Launch localmap with delay -->
+  <!-- <include file="$(find pkg_localmap)/launch/local_map.launch">
+    <arg name="delay" value="4"/>
+  </include> -->
+
+  <!-- Launch manager with delay -->
+  <!-- <include file="$(find pkg_manager)/launch/manager.launch">
+    <arg name="delay" value="6"/>
+  </include> -->
+
+  <!-- Launch controller with delay -->
+  <!-- <include file="$(find pkg_controller)/launch/controller.launch">
+    <arg name="delay" value="8"/>
+  </include> -->
+
+  <!-- Launch prh_rrt_star with delay -->
+  <!-- <include file="$(find prh_rrt_star)/launch/prh_rrt_star.launch">
+    <arg name="delay" value="10"/>
+  </include> -->
+  
+</launch>
