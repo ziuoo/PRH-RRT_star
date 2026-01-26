@@ -252,10 +252,10 @@
     <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
       args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
                                 -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
-    <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
+    <!-- <include file="$(find pkg_globalpath)/launch/path_publisher_node.launch">
       <arg name="seed" value="$(arg gpp_seed)"/>
       <arg name="delay" value="2"/>
-    </include>
+    </include> -->
   </group>
   
   <group if="$(eval arg('seed_num') == 2)">

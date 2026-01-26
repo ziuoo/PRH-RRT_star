@@ -1,5 +1,0 @@
-<launch>
-  <arg name="delay" default="0"/>
-  <node pkg="pkg_controller" type="controller.py" name="controller" output="screen" launch-prefix="bash -c 'sleep $(arg delay); $@' sh">
-  </node>
-</launch>

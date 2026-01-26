@@ -1,0 +1,4 @@
+<launch>
+    <node pkg="prh_rrt_star" type="prh_rrt_star.py" name="prh_rrt_star" output="screen">
+    </node>
+</launch>

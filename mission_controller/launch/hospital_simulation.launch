@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+    <arg name="world_name" default="hospital"/>
+    <arg name="x_pos" value="0"/>
+    <arg name="y_pos" value="16"/>
+    <arg name="z_pos" value="0.2"/>
+    <arg name="roll" value="0.0"/>
+    <arg name="pitch" value="0.0"/>
+    <arg name="yaw" value="-1.57"/>
+
+    <!-- Gazebo simulation with selected seed world -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find aws_robomaker_hospital_world)/worlds/$(arg world_name).world"/>
+        <arg name="paused" value="false"/>
+        <arg name="use_sim_time" value="true"/>
+        <arg name="gui" value="true"/>
+        <arg name="headless" value="false"/>
+        <arg name="debug" value="false"/>
+    </include>
+
+    <!-- Robot spawn with seed-specific position -->
+    <arg name="config" default="4WD_Rover_with_SLAM_Pack" />
+  
+    <!-- Load the URDF into the ROS Parameter Server -->
+    <param name="robot_description" command="$(find roverrobotics_description)/scripts/env_run
+                        $(find roverrobotics_description)/urdf/configs/$(arg config)
+                        $(find xacro)/xacro '$(find roverrobotics_description)/urdf/4WD_Rover/4WD_rover.urdf.xacro'" />
+
+    <!-- Spawn robot model --> 
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+      args="-urdf -model 4WD_rover -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+                                -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -param robot_description"/>
+
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+    <node pkg="tf" type="static_transform_publisher" name="rover_odom_to_map" args="0 0 0 0 0 0 map odom 10" />
+
+    <!-- Launch localmap with delay -->
+    <include file="$(find pkg_localmap)/launch/local_map.launch">
+        <arg name="delay" value="2"/>
+    </include>
+
+    <!-- Mission Controller parameters -->
+    <arg name="const_vel" default="1.5"/>                     <!-- Default linear velocity (m/s) -->
+    <arg name="filter_alpha" default="0.3"/>                  <!-- Low-pass filter coefficient for heading angle -->
+    <arg name="local_path_index" default="5"/>                <!-- Target waypoint index in local path -->
+    <arg name="waypoint_threshold" default="1.8"/>            <!-- Distance threshold to update waypoint (m) -->
+    <arg name="sample_down_factor" default="10"/>             <!-- Downsample factor for logging (record 1 every N) -->
+    <arg name="csv_file_name" default="gpp_7.csv"/>           <!-- CSV file name for global path -->
+    <arg name="kp" default="4.0"/>                            <!-- Proportional gain for yaw rate control -->
+
+    <!-- <node pkg="mission_controller" type="mission_controller.py" name="mission_controller" output="screen">
+        <param name="const_vel" value="$(arg const_vel)" />
+        <param name="filter_alpha" value="$(arg filter_alpha)" />
+        <param name="local_path_index" value="$(arg local_path_index)" />
+        <param name="waypoint_threshold" value="$(arg waypoint_threshold)" />
+        <param name="sample_down_factor" value="$(arg sample_down_factor)" />
+        <param name="csv_file_name" value="$(arg csv_file_name)" />
+        <param name="kp" value="$(arg kp)" />
+    </node> -->
+
+    <!-- RViz visualization -->
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find mission_controller)/rover_sim.rviz" output="screen" />
+
+</launch>

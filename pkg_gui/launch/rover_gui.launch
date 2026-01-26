@@ -1,4 +1,0 @@
-<launch>
-  <node pkg="pkg_gui" type="ziuoo_gui.py" name="gui" output="screen">
-  </node>
-</launch>
