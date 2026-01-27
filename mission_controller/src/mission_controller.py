@@ -20,14 +20,14 @@ class MissionController:
     HEADING_HISTORY_SIZE = 100
     MARKER_SCALE = 0.3
     MARKER_Z_POSITION = 0.1
-    CONTROL_RATE = 10
+    CONTROL_RATE = 100
     FINAL_WAYPOINT_THRESHOLD = 0.4
 
 #%% ROS Initialization
     def __init__(self):
         self.init_variables()
         self.init_pubsub()
-        rp.on_shutdown(self._write_logs)
+        # rp.on_shutdown(self._write_logs)
         self.main()
 
     def init_variables(self):
@@ -378,7 +378,6 @@ class MissionController:
                 self.waypoint_index, path_complete = self.update_waypoint_index(
                     self.global_path, self.waypoint_threshold,
                     self.waypoint_index)
-
                 if self.has_local_path and not self.is_stopped and not path_complete:
                     path_poses = self.local_path.poses
 
@@ -405,6 +404,7 @@ class MissionController:
                     cmd.angular.z = yawrate_cmd
                     print(f"Target Vel: {target_velocity:.2f}, Yawrate Cmd: {yawrate_cmd:.2f}")
                 else:
+                    print(self.is_stopped)
                     cmd.linear.x = 0.0
                     cmd.angular.z = 0.0
                     if path_complete:

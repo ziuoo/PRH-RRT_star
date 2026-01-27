@@ -40,15 +40,15 @@
     </include>
 
     <!-- Mission Controller parameters -->
-    <arg name="const_vel" default="1.5"/>                     <!-- Default linear velocity (m/s) -->
+    <arg name="const_vel" default="0.8"/>                     <!-- Default linear velocity (m/s) -->
     <arg name="filter_alpha" default="0.3"/>                  <!-- Low-pass filter coefficient for heading angle -->
     <arg name="local_path_index" default="5"/>                <!-- Target waypoint index in local path -->
     <arg name="waypoint_threshold" default="1.8"/>            <!-- Distance threshold to update waypoint (m) -->
     <arg name="sample_down_factor" default="10"/>             <!-- Downsample factor for logging (record 1 every N) -->
     <arg name="csv_file_name" default="gpp_7.csv"/>           <!-- CSV file name for global path -->
-    <arg name="kp" default="4.0"/>                            <!-- Proportional gain for yaw rate control -->
+    <arg name="kp" default="6.0"/>                            <!-- Proportional gain for yaw rate control -->
 
-    <!-- <node pkg="mission_controller" type="mission_controller.py" name="mission_controller" output="screen">
+    <node pkg="mission_controller" type="mission_controller.py" name="mission_controller" output="screen">
         <param name="const_vel" value="$(arg const_vel)" />
         <param name="filter_alpha" value="$(arg filter_alpha)" />
         <param name="local_path_index" value="$(arg local_path_index)" />
@@ -56,7 +56,7 @@
         <param name="sample_down_factor" value="$(arg sample_down_factor)" />
         <param name="csv_file_name" value="$(arg csv_file_name)" />
         <param name="kp" value="$(arg kp)" />
-    </node> -->
+    </node>
 
     <!-- RViz visualization -->
     <node pkg="rviz" type="rviz" name="rviz" args="-d $(find mission_controller)/rover_sim.rviz" output="screen" />

@@ -502,6 +502,7 @@ class CPRHRRTStar:
         """Generate APF local path."""
         tree_copy = tree
         best_cost = 999
+        opt_path = None
         
         parents = tree_copy[:, 5]
         nodes = tree_copy[:, 4]

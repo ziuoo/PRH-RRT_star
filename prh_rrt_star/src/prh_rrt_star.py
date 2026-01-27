@@ -17,7 +17,7 @@ class PRHRRTStar(CPRHRRTStar):
         super(PRHRRTStar, self).__init__()
         self.init_variables()
         self.init_pubsub()
-        rp.on_shutdown(self._write_logs)
+        # rp.on_shutdown(self._write_logs)
         self.main()
 
     def build_initial_tree(self, state: Odometry, global_path: Path,
@@ -110,6 +110,7 @@ class PRHRRTStar(CPRHRRTStar):
                 else:
                     self.is_stopped = True
                     self.pub_stop_flag_.publish(Bool(data=self.is_stopped))
+                    print(self.is_stopped)
                     self.tree, self.tree_count, local_path = \
                         self.build_initial_tree(self.odom, self.global_path,
                                                 self.localmap, self.waypoint_index)
